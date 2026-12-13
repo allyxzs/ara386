@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="220" viewBox="0 0 820 220">
+  <rect width="820" height="220" fill="#96653a"/>
+  <rect y="55" width="820" height="55" fill="#a27145"/>
+  <rect y="165" width="820" height="55" fill="#a27145"/>
+  <line x1="0" y1="55" x2="820" y2="55" stroke="#6e4825" stroke-width="2"/>
+  <line x1="0" y1="110" x2="820" y2="110" stroke="#6e4825" stroke-width="2"/>
+  <line x1="0" y1="165" x2="820" y2="165" stroke="#6e4825" stroke-width="2"/>
+  <rect x="190" y="26" width="440" height="168" fill="#f6ecd7" stroke="#5d3d22" stroke-width="2" transform="rotate(-1 410 110)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M96 30 C 96 80, 140 90, 140 130 C 140 165, 118 180, 118 196" stroke="#3a2a1a" stroke-width="13"/>
+    <path d="M140 30 C 140 75, 96 95, 96 135 C 96 168, 118 180, 118 196" stroke="#3a2a1a" stroke-width="13"/>
+    <path d="M96 30 C 96 80, 140 90, 140 130 C 140 165, 118 180, 118 196" stroke="#b33a3a" stroke-width="8"/>
+    <path d="M140 30 C 140 75, 96 95, 96 135 C 96 168, 118 180, 118 196" stroke="#1f7a6d" stroke-width="8"/>
+    <path d="M96 30 C 102 62, 124 78, 136 96" stroke="#3a2a1a" stroke-width="13"/>
+    <path d="M96 30 C 102 62, 124 78, 136 96" stroke="#b33a3a" stroke-width="8"/>
+    <path d="M724 30 C 724 80, 680 90, 680 130 C 680 165, 702 180, 702 196" stroke="#3a2a1a" stroke-width="13"/>
+    <path d="M680 30 C 680 75, 724 95, 724 135 C 724 168, 702 180, 702 196" stroke="#3a2a1a" stroke-width="13"/>
+    <path d="M724 30 C 724 80, 680 90, 680 130 C 680 165, 702 180, 702 196" stroke="#d9a441" stroke-width="8"/>
+    <path d="M680 30 C 680 75, 724 95, 724 135 C 724 168, 702 180, 702 196" stroke="#7a4a8c" stroke-width="8"/>
+    <path d="M724 30 C 718 62, 696 78, 684 96" stroke="#3a2a1a" stroke-width="13"/>
+    <path d="M724 30 C 718 62, 696 78, 684 96" stroke="#d9a441" stroke-width="8"/>
+  </g>
+  <circle cx="96" cy="26" r="7" fill="#5d3d22"/>
+  <circle cx="140" cy="26" r="7" fill="#5d3d22"/>
+  <circle cx="680" cy="26" r="7" fill="#5d3d22"/>
+  <circle cx="724" cy="26" r="7" fill="#5d3d22"/>
+  <text x="410" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="4" fill="#7a4a21">MACRAMÊ · NÓ Nº 386</text>
+  <text x="410" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="50" fill="#3a2a1a">ARA 386</text>
+  <text x="410" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#3a2a1a">Teoria das tranças</text>
+  <text x="410" y="178" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#7a4a21">Cordões que não se soltam</text>
+</svg>
