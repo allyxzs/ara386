@@ -1,0 +1,46 @@
+#!/bin/sh
+# ARA 386 — Teoria das tranças em PureScript.
+# Compila src/*.purs com o purs (se output/ estiver ausente ou
+# desatualizado) e executa o JavaScript gerado com o Node.
+# Localiza o purs: $PURS_BIN, ~/purescript-ara386/purs,
+# ./purescript/purs ou "purs" do PATH.
+# Localiza o Node: $NODE_BIN, "node" do PATH ou /usr/bin/node.
+set -eu
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+if [ -n "${NODE_BIN:-}" ]; then
+    NODE=$NODE_BIN
+elif command -v node >/dev/null 2>&1; then
+    NODE=node
+else
+    NODE=/usr/bin/node
+fi
+
+# Precisa compilar se não há saída ou se algum fonte é mais novo.
+PRECISA=0
+if [ ! -f "$DIR/output/Main/index.js" ]; then
+    PRECISA=1
+else
+    for f in "$DIR"/src/*.purs "$DIR"/src/*.js; do
+        if [ "$f" -nt "$DIR/output/Main/index.js" ]; then
+            PRECISA=1
+        fi
+    done
+fi
+
+if [ "$PRECISA" = 1 ]; then
+    if [ -n "${PURS_BIN:-}" ]; then
+        PURS=$PURS_BIN
+    elif [ -n "${HOME:-}" ] && [ -x "$HOME/purescript-ara386/purs" ]; then
+        PURS=$HOME/purescript-ara386/purs
+    elif [ -x /home/hatch/purescript-ara386/purs ]; then
+        PURS=/home/hatch/purescript-ara386/purs
+    elif [ -x "$DIR/purescript/purs" ]; then
+        PURS=$DIR/purescript/purs
+    else
+        PURS=purs
+    fi
+    "$PURS" compile --output "$DIR/output" "$DIR/src/**/*.purs" >&2
+fi
+
+exec "$NODE" "$DIR/src/run.mjs" "$@"
