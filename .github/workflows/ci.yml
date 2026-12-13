@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar PureScript 0.15.15 (release oficial)
+        run: |
+          curl -sL -o /tmp/purescript.tar.gz \
+            https://github.com/purescript/purescript/releases/download/v0.15.15/linux64.tar.gz
+          mkdir -p "$HOME/purescript-ara386"
+          tar xzf /tmp/purescript.tar.gz -C "$HOME/purescript-ara386" \
+            --strip-components=1 --no-same-owner
+          "$HOME/purescript-ara386/purs" --version
+          node --version
+      - name: Testes
+        run: |
+          chmod +x bin/ara386
+          ./bin/ara386 --version
+          sh tests/testes.sh
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara386 grafico > assets/grafico.svg
+          git diff --exit-code assets/grafico.svg
